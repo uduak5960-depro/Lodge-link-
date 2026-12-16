@@ -936,5 +936,74 @@ setTimeout(function(){
     </div>
   </div>
 </div>
+    <script>
+// --- STEP 4: LOGIN FIRST GATE ---
+function applyLoginGate(){
+  var cur = null;
+  try{ cur = JSON.parse(localStorage.getItem('lodgelink_current') || 'null'); }catch(e){}
+  var nav = document.querySelector('nav') || document.querySelector('.bottom-nav') || document.querySelector('[class*="bottom"]');
+  // Find bottom nav - the one with Home / Explore / Saved / Trips / Profile
+  var all = document.querySelectorAll('*');
+  for(var i=0;i<all.length;i++){
+    if(all[i].innerText && all[i].innerText.includes('Explore') && all[i].innerText.includes('Profile') && all[i].children.length < 10){
+      nav = all[i];
+    }
+  }
+  if(!cur){
+    // NO LOGIN - SHOW LOGIN ONLY, HIDE EVERYTHING ELSE
+    document.querySelectorAll('.page').forEach(function(p){ p.style.display='none'; });
+    var loginPage = document.getElementById('page-login');
+    if(loginPage){ loginPage.style.display='block'; window.scrollTo(0,0); }
+    if(nav) nav.style.display='none';
+    // Hide the Profile auth box for now - no need again
+    var pb = document.getElementById('profile-auth-box');
+    if(pb) pb.style.display='none';
+  } else {
+    // LOGGED IN - SHOW MAIN WEBSITE
+    if(nav) nav.style.display='';
+    document.querySelectorAll('.page').forEach(function(p){ p.style.display='none'; });
+    var home = document.getElementById('page-home');
+    if(home){ home.style.display='block'; }
+  }
+}
+
+// Run gate when page load
+document.addEventListener('DOMContentLoaded', function(){ setTimeout(applyLoginGate, 800); });
+setTimeout(applyLoginGate, 1500);
+
+// After login / signup / google, go to Home and show nav
+var _oldSignup = window.signupUser;
+var _oldLogin = window.loginUser;
+var _oldGoogle = window.handleGoogleLogin;
+
+// Make sure after login we open Home, not Profile
+function goHomeAfterLogin(){
+  setTimeout(function(){
+    var nav = document.querySelector('nav');
+    if(nav) nav.style.display='';
+    document.querySelectorAll('.page').forEach(function(p){ p.style.display='none'; });
+    var home = document.getElementById('page-home');
+    if(home) home.style.display='block';
+    window.scrollTo(0,0);
+  }, 1300);
+}
+
+// Patch logout to go back to Login gate
+var _oldLogout = window.logoutUser;
+window.logoutUser = function(){
+  localStorage.removeItem('lodgelink_current');
+  showPopup('Logged Out','You have logged out.','👋');
+  setTimeout(function(){ closePopup(); applyLoginGate(); }, 1000);
+};
+
+// Remove "Continue as Guest" - we no want am again
+setTimeout(function(){
+  document.querySelectorAll('*').forEach(function(el){
+    if(el.childNodes.length===1 && el.innerText && el.innerText.trim()==='Continue as Guest →'){
+      el.style.display='none';
+    }
+  });
+}, 1500);
+    </script>
 </body>
 </html>
