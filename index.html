@@ -656,61 +656,164 @@ if(auth){
 
 </script>
 <div id="toast" style="display:none; position:fixed; bottom:90px; left:50%; transform:translateX(-50%); background:#E8B84B; color:#000; padding:12px 20px; border-radius:25px; font-size:14px; font-weight:600; z-index:9999; box-shadow:0 4px 20px rgba(0,0,0,0.4); white-space:nowrap;"></div>
-<!-- GOOGLE LOGIN SCRIPT -->
+<!-- GOOGLE -->
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <div id="g_id_onload" data-client_id="757248347833-a4i5k3rf92pbics7s1o8jdnmlsb2tcs1.apps.googleusercontent.com" data-callback="handleGoogleLogin" data-auto_prompt="false"></div>
 
-<!-- SMALL POPUP - NOT FULL SCREEN -->
+<!-- SMALL POPUP -->
 <div id="small-popup" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:9999; align-items:center; justify-content:center; padding:20px;">
   <div style="background:#1a1a1a; width:100%; max-width:340px; border-radius:20px; padding:24px; text-align:center; border:1px solid #c9a86a;">
     <div style="text-align:right;"><span onclick="closePopup()" style="color:#aaa; font-size:20px; cursor:pointer;">✕</span></div>
     <div id="popup-icon" style="font-size:40px;">🎉</div>
     <h3 id="popup-title" style="color:#fff; margin:12px 0 8px;">Welcome!</h3>
     <p id="popup-text" style="color:#ccc; font-size:14px; line-height:1.5;">Account created</p>
-    <button onclick="closePopup()" style="width:100%; padding:13px; margin-top:16px; border:none; border-radius:12px; background:#c9a86a; color:#000; font-weight:bold; font-size:16px;">Continue →</button>
+    <button onclick="closePopup()" style="width:100%; padding:13px; margin-top:16px; border:none; border-radius:12px; background:#c9a86a; color:#000; font-weight:bold;">Continue →</button>
   </div>
 </div>
 
-<!-- SIGN UP PAGE -->
+<!-- SIGN UP -->
 <div id="page-signup" class="page">
-  <div style="padding:0; max-width:420px; margin:0 auto; background:#000;">
-    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800" style="width:100%; height:230px; object-fit:cover;">
-    <div style="padding:24px; margin-top:-20px; background:#000; border-radius:24px 24px 0 0; position:relative;">
+  <div style="max-width:420px; margin:0 auto; background:#000;">
+    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80" style="width:100%; height:230px; object-fit:cover; display:block;">
+    <div style="padding:24px; background:#000;">
       <p style="color:#c9a86a; letter-spacing:3px; font-size:11px; text-align:center;">━ LODGELINK ━</p>
       <h2 style="color:#fff; text-align:center; margin:10px 0 4px;">Create Account</h2>
       <p style="color:#aaa; text-align:center; font-size:14px; margin-bottom:20px;">Sign up to find your perfect lodge.</p>
-      <input id="su-first" type="text" placeholder="First Name" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:12px; box-sizing:border-box;">
-      <input id="su-second" type="text" placeholder="Second Name" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:12px; box-sizing:border-box;">
-      <input id="su-surname" type="text" placeholder="Surname" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:12px; box-sizing:border-box;">
-      <input id="su-phone" type="tel" placeholder="Phone Number  +1 (555) 000-0000" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:12px; box-sizing:border-box;">
-      <input id="su-pass" type="password" placeholder="Password  👁" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:16px; box-sizing:border-box;">
+      <p style="color:#d8b98a; margin:0 0 6px 4px;">First Name</p>
+      <input id="su-first" placeholder="Enter your first name" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:14px; box-sizing:border-box;">
+      <p style="color:#d8b98a; margin:0 0 6px 4px;">Second Name</p>
+      <input id="su-second" placeholder="Enter your second name" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:14px; box-sizing:border-box;">
+      <p style="color:#d8b98a; margin:0 0 6px 4px;">Surname</p>
+      <input id="su-surname" placeholder="Enter your surname" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:14px; box-sizing:border-box;">
+      <p style="color:#d8b98a; margin:0 0 6px 4px;">Phone Number</p>
+      <input id="su-phone" placeholder="+1 (555) 000-0000" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:14px; box-sizing:border-box;">
+      <p style="color:#d8b98a; margin:0 0 6px 4px;">Password</p>
+      <input id="su-pass" type="password" placeholder="Enter your password  👁" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:16px; box-sizing:border-box;">
       <button onclick="signupUser()" style="width:100%; padding:15px; border:none; border-radius:12px; background:#c9a86a; color:#000; font-weight:bold; font-size:16px;">Create Account</button>
-      <p style="color:#aaa; text-align:center; margin:16px 0 10px; font-size:13px;">OR</p>
-      <div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="filled_white" data-text="continue_with" data-size="large" data-logo_alignment="left" style="width:100%;"></div>
-      <p style="color:#aaa; text-align:center; margin-top:16px; font-size:14px;">Already have an account? <span onclick="showPage('login')" style="color:#c9a86a; font-weight:bold; cursor:pointer;">Login</span></p>
-      <p onclick="showPage('home')" style="color:#888; text-align:center; margin-top:10px; font-size:13px; cursor:pointer;">Continue as Guest →</p>
+      <p style="color:#aaa; text-align:center; margin:16px 0 10px;">OR</p>
+      <div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="filled_white" data-text="continue_with" data-size="large" data-logo_alignment="left"></div>
+      <p style="color:#aaa; text-align:center; margin-top:16px;">Already have an account? <span onclick="showPage('login')" style="color:#c9a86a; font-weight:bold;">Login</span></p>
+      <p onclick="showPage('home')" style="color:#888; text-align:center; margin-top:10px; font-size:13px;">Continue as Guest →</p>
     </div>
   </div>
 </div>
 
-<!-- LOGIN PAGE -->
+<!-- LOGIN -->
 <div id="page-login" class="page">
-  <div style="padding:0; max-width:420px; margin:0 auto; background:#000;">
-    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800" style="width:100%; height:230px; object-fit:cover;">
-    <div style="padding:24px; margin-top:-20px; background:#000; border-radius:24px 24px 0 0; position:relative;">
+  <div style="max-width:420px; margin:0 auto; background:#000;">
+    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80" style="width:100%; height:230px; object-fit:cover; display:block;">
+    <div style="padding:24px; background:#000;">
       <p style="color:#c9a86a; letter-spacing:3px; font-size:11px; text-align:center;">━ LODGELINK ━</p>
       <h2 style="color:#fff; text-align:center; margin:10px 0 4px;">Welcome Back</h2>
       <p style="color:#aaa; text-align:center; font-size:14px; margin-bottom:20px;">Login</p>
-      <input id="si-phone" type="tel" placeholder="Phone Number  +1 (555) 000-0000" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:12px; box-sizing:border-box;">
-      <input id="si-pass" type="password" placeholder="Password  👁" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:8px; box-sizing:border-box;">
-      <p onclick="showPopup('Forgot Password','Use Sign Up to create a new account with your phone, or try your old password again.','🔑')" style="color:#c9a86a; text-align:right; font-size:13px; cursor:pointer; margin-bottom:16px;">Forgot Password?</p>
+      <p style="color:#d8b98a; margin:0 0 6px 4px;">Phone Number</p>
+      <input id="si-phone" placeholder="+1 (555) 000-0000" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:14px; box-sizing:border-box;">
+      <p style="color:#d8b98a; margin:0 0 6px 4px;">Password</p>
+      <input id="si-pass" type="password" placeholder="Enter your password  👁" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:8px; box-sizing:border-box;">
+      <p onclick="showPopup('Forgot Password','Use Sign Up to create a new account with your phone, or try your old password again.','🔑')" style="color:#c9a86a; text-align:right; font-size:13px; margin-bottom:16px;">Forgot Password?</p>
       <button onclick="loginUser()" style="width:100%; padding:15px; border:none; border-radius:12px; background:#c9a86a; color:#000; font-weight:bold; font-size:16px;">Login</button>
-      <p style="color:#aaa; text-align:center; margin:16px 0 10px; font-size:13px;">OR</p>
-      <div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="filled_white" data-text="continue_with" data-size="large" data-logo_alignment="left" style="width:100%;"></div>
-      <p style="color:#aaa; text-align:center; margin-top:16px; font-size:14px;">Don't have an account? <span onclick="showPage('signup')" style="color:#c9a86a; font-weight:bold; cursor:pointer;">Sign Up</span></p>
-      <p onclick="showPage('home')" style="color:#888; text-align:center; margin-top:10px; font-size:13px; cursor:pointer;">Continue as Guest →</p>
+      <p style="color:#aaa; text-align:center; margin:16px 0 10px;">OR</p>
+      <div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="filled_white" data-text="continue_with" data-size="large" data-logo_alignment="left"></div>
+      <p style="color:#aaa; text-align:center; margin-top:16px;">Don't have an account? <span onclick="showPage('signup')" style="color:#c9a86a; font-weight:bold;">Sign Up</span></p>
+      <p onclick="showPage('home')" style="color:#888; text-align:center; margin-top:10px; font-size:13px;">Continue as Guest →</p>
     </div>
   </div>
 </div>
+    <script>
+// --- SMALL POPUP ---
+function showPopup(title, text, icon){
+  document.getElementById('popup-title').innerText = title || 'Done';
+  document.getElementById('popup-text').innerText = text || '';
+  document.getElementById('popup-icon').innerText = icon || '🎉';
+  var p = document.getElementById('small-popup');
+  p.style.display = 'flex';
+}
+function closePopup(){
+  document.getElementById('small-popup').style.display = 'none';
+}
+
+// --- SAVE / GET USERS ---
+function getUsers(){
+  try{ return JSON.parse(localStorage.getItem('lodgelink_users') || '[]'); }catch(e){ return []; }
+}
+function saveUsers(u){ localStorage.setItem('lodgelink_users', JSON.stringify(u)); }
+
+// --- SIGN UP ---
+function signupUser(){
+  var first = document.getElementById('su-first').value.trim();
+  var second = document.getElementById('su-second').value.trim();
+  var surname = document.getElementById('su-surname').value.trim();
+  var phone = document.getElementById('su-phone').value.trim();
+  var pass = document.getElementById('su-pass').value.trim();
+  if(!first || !surname || !phone || !pass){
+    showPopup('Missing Info','Please fill First Name, Surname, Phone and Password.','⚠️');
+    return;
+  }
+  var users = getUsers();
+  var exists = users.find(function(u){ return u.phone === phone; });
+  if(exists){
+    showPopup('Already Have Account','This phone already has an account. Please Login instead.','ℹ️');
+    showPage('login');
+    return;
+  }
+  var name = first + ' ' + (second ? second + ' ' : '') + surname;
+  var user = {name:name, first:first, phone:phone, pass:pass, method:'signup'};
+  users.push(user); saveUsers(users);
+  localStorage.setItem('lodgelink_current', JSON.stringify(user));
+  showPopup('Welcome ' + first + '!','Your account has been created.','🎉');
+  setTimeout(function(){ closePopup(); showPage('home'); updateProfileName(); }, 1200);
+}
+
+// --- LOGIN ---
+function loginUser(){
+  var phone = document.getElementById('si-phone').value.trim();
+  var pass = document.getElementById('si-pass').value.trim();
+  if(!phone || !pass){
+    showPopup('Missing Info','Please enter Phone and Password.','⚠️');
+    return;
+  }
+  var users = getUsers();
+  var found = users.find(function(u){ return u.phone === phone && u.pass === pass; });
+  if(!found){
+    showPopup('Wrong Details','Phone or Password no match. Try again or Sign Up.','❌');
+    return;
+  }
+  localStorage.setItem('lodgelink_current', JSON.stringify(found));
+  showPopup('Welcome Back ' + found.first + '!','You have logged in.','👋');
+  setTimeout(function(){ closePopup(); showPage('home'); updateProfileName(); }, 1200);
+}
+
+// --- GOOGLE LOGIN ---
+function handleGoogleLogin(response){
+  try{
+    var payload = JSON.parse(atob(response.credential.split('.')[1]));
+    var user = {name: payload.name || 'Google User', first: (payload.given_name || payload.name || 'User'), phone: payload.email || '', pass:'google', method:'google', email: payload.email, picture: payload.picture};
+    var users = getUsers();
+    var exists = users.find(function(u){ return u.phone === user.phone; });
+    if(!exists){ users.push(user); saveUsers(users); }
+    localStorage.setItem('lodgelink_current', JSON.stringify(user));
+    showPopup('Welcome ' + user.first + '!','You signed in with Google.','🎉');
+    setTimeout(function(){ closePopup(); showPage('home'); updateProfileName(); }, 1200);
+  }catch(e){
+    showPopup('Google Login','Google login failed, please try again.','❌');
+  }
+}
+
+// --- SHOW NAME FOR PROFILE ---
+function updateProfileName(){
+  try{
+    var cur = JSON.parse(localStorage.getItem('lodgelink_current') || 'null');
+    if(!cur) return;
+    var els = document.querySelectorAll('*');
+    for(var i=0;i<els.length;i++){
+      if(els[i].childNodes.length===1 && els[i].innerText==='Guest User'){
+        els[i].innerText = cur.name;
+      }
+    }
+  }catch(e){}
+}
+document.addEventListener('DOMContentLoaded', function(){ updateProfileName(); });
+setTimeout(updateProfileName, 1500);
+    </script>
 </body>
 </html>
