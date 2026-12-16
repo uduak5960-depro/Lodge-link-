@@ -1005,5 +1005,78 @@ setTimeout(function(){
   });
 }, 1500);
     </script>
+    <style>
+/* GOOGLE - NORMAL SIZE, JUST FOR MIDDLE */
+.g_id_signin{
+  width:auto !important;
+  max-width:320px !important;
+  display:flex !important;
+  justify-content:center !important;
+  margin:0 auto !important;
+}
+.g_id_signin iframe{
+  transform:none !important;
+  width:auto !important;
+}
+/* EYE - NORMAL SMALL, RIGHT SIDE */
+.pass-wrap{ position:relative; width:100%; }
+.pass-wrap input{ padding-right:42px !important; box-sizing:border-box; }
+.eye-btn{
+  position:absolute; right:12px; top:50%; transform:translateY(-50%);
+  background:none; border:none; cursor:pointer; padding:4px;
+  display:flex; align-items:center; justify-content:center;
+  width:24px; height:24px;
+}
+.eye-btn svg{ width:20px; height:20px; }
+</style>
+
+<script>
+// --- REMOVE OLD BIG EYE ---
+document.querySelectorAll('.eye-btn').forEach(function(b){ b.remove(); });
+document.querySelectorAll('.pass-wrap').forEach(function(w){
+  var inp = w.querySelector('input');
+  if(inp) w.parentNode.insertBefore(inp, w);
+  w.remove();
+});
+
+function makeNormalEye(inputId){
+  var input = document.getElementById(inputId);
+  if(!input) return;
+  input.placeholder = input.placeholder.replace('  👁','').replace(' 👁','').replace('👁','').trim();
+  var wrap = document.createElement('div');
+  wrap.className = 'pass-wrap';
+  input.parentNode.insertBefore(wrap, input);
+  wrap.appendChild(input);
+
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'eye-btn';
+  // Normal eye with small strike when hidden
+  var eyeOff = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg>';
+  var eyeOn = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  btn.innerHTML = eyeOff; // start hidden, with strike
+  btn.onclick = function(){
+    if(input.type === 'password'){
+      input.type = 'text';
+      btn.innerHTML = eyeOn; // strike disappear, password visible
+    } else {
+      input.type = 'password';
+      btn.innerHTML = eyeOff; // strike come back, password hide
+    }
+  };
+  wrap.appendChild(btn);
+}
+
+setTimeout(function(){
+  makeNormalEye('si-pass');
+  makeNormalEye('su-pass');
+  // Google - normal, middle
+  document.querySelectorAll('.g_id_signin').forEach(function(el){
+    el.style.margin = '0 auto';
+    el.style.display = 'flex';
+    el.style.justifyContent = 'center';
+  });
+}, 800);
+</script>
 </body>
 </html>
