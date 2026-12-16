@@ -79,10 +79,10 @@ input::placeholder{color:#E8C9A0}
 <div style="display:flex;gap:8px">
 <div style="flex:1" class="drop"><label>Area</label><button style="width:100%;padding:11px;border-radius:11px;border:2px solid #4A2C0A;background:#6B3F1D;color:white;text-align:left" onclick="toggleDrop('areaDrop')">All Areas ▼</button><div class="drop-menu" id="areaDrop"><div>All Areas</div><div>Downtown</div><div>City Center</div><div>University Area</div><div>Quiet Residential</div><div>Suburbs</div></div></div>
 <div style="flex:1" class="drop"><label>Type</label><button style="width:100%;padding:11px;border-radius:11px;border:2px solid #4A2C0A;background:#6B3F1D;color:white;text-align:left" onclick="toggleDrop('typeDrop')">All Types ▼</button><div class="drop-menu" id="typeDrop"><div>All Types</div><div>Self-Contain</div><div>1 Bedroom</div><div>2 Bedroom</div><div>Single Room</div><div>Studio</div></div></div>
+    </div>
+    <button class="sbtn">Search Lodge →</button>
 </div>
-<button class="sbtn">Search Lodge →</button>
-  </div>
-  <div class="filter-row"><button class="active">All</button><button>Self-Contain</button><button>1 Bedroom</button><button>2 Bedroom</button><button>Single Room</button><button>Studio</button></div>
+<div class="filter-row"><button class="active">All</button><button>Self-Contain</button><button>1 Bedroom</button><button>2 Bedroom</button><button>Single Room</button><button>Studio</button></div>
 <h3 style="margin-bottom:10px">Featured Apartments • 30 Lodges • Tap ❤️ to Save</h3>
 <div id="list"></div>
 </div>
@@ -143,7 +143,7 @@ input::placeholder{color:#E8C9A0}
     <h3 id="profileName" style="margin:14px 0 4px;font-size:20px;">Guest User</h3>
     <span id="profileBadge" style="background:#222;color:#aaa;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;">Guest Account</span>
   </div>
-
+  
   <div style="display:flex;gap:12px;margin:0 16px;">
     <div style="flex:1;background:#111;border:1px solid #222;border-radius:14px;padding:14px;text-align:center;"><b id="profileSavedCount" style="color:#C9A227;font-size:18px;">0</b><br><span style="color:#888;font-size:12px;">Saved Lodges</span></div>
     <div style="flex:1;background:#111;border:1px solid #222;border-radius:14px;padding:14px;text-align:center;"><b id="profileTripsCount" style="color:#C9A227;font-size:18px;">0</b><br><span style="color:#888;font-size:12px;">lnspection Trips</span></div>
@@ -156,7 +156,7 @@ input::placeholder{color:#E8C9A0}
     <div onclick="openSheet('personalDetailsSheet')" style="padding:15px;border-bottom:1px solid #222;cursor:pointer;">Personal Details <span style="float:right;color:#888;">›</span></div>
     <div onclick="openSheet('preferencesSheet')" style="padding:15px;cursor:pointer;">Preferences <span style="float:right;color:#888;">›</span></div>
   </div>
-  
+
   <p style="margin:20px 16px 8px;color:#888;font-size:12px;font-weight:700;letter-spacing:1px;">SUPPORT</p>
   <div style="margin:0 16px 30px;background:#111;border:1px solid #222;border-radius:16px;overflow:hidden;">
     <div onclick="openSheet('helpSheet')" style="padding:15px;border-bottom:1px solid #222;cursor:pointer;">Help Center <span style="float:right;color:#888;">›</span></div>
@@ -206,8 +206,8 @@ input::placeholder{color:#E8C9A0}
     <details style="padding:12px 0;"><summary style="cursor:pointer;">How do I contact a landlord?</summary><p style="color:#888;font-size:13px;">Each lodge page includes the landlord contact details and a message option.</p></details>
   </div>
   <button onclick="closeSheet()" style="width:100%;padding:12px;background:#222;color:#fff;border:none;border-radius:12px;margin-top:16px;">Close</button>
-</div>
-
+    </div>
+    
 <div id="termsSheet" class="sheet" style="display:none;position:fixed;left:0;right:0;bottom:0;background:#141414;border-radius:20px 20px 0 0;padding:20px;z-index:100;max-height:75vh;overflow:auto;">
   <div style="width:40px;height:4px;background:#333;border-radius:4px;margin:0 auto 16px;"></div>
   <h3 style="margin:0;">Terms and Privacy</h3>
@@ -264,7 +264,7 @@ const lodges = [
 {t:"Studio Apartment - Downtown",p:"₦280,000 / year",a:"Downtown • Near Mall",type:"Studio",f:["Water","Light","WiFi"],ext:U("photo-1600047509807-ba8f99d2cdde"),int:U("photo-1536376072261-38c75010e6c9"),d:[["BEDROOM",U("photo-1617325247661-675ab4b64ae2")],["KITCHEN",U("photo-1556912167-f556f1f39fdf")],["BATHROOM",U("photo-1552321554-5fefe8c9ef14")],["VIEW",U("photo-1449844908441-8829872d2607")]]},
 {t:"Self-Contain - City Center",p:"₦300,000 / year",a:"City Center • Bus Stop Nearby",type:"Self-Contain",f:["Water","Tiled","Fenced"],ext:U("photo-1580587771525-78b9dba3b914"),int:U("photo-1560448204-e02f11c3d0e2"),d:[["BEDROOM",U("photo-1591088398332-8a7791972843")],["KITCHEN",U("photo-1600566753086-00f18fb6b3ea")],["BATHROOM",U("photo-1600566752355-35792bedcfea")],["EXTERIOR 2",U("photo-1600585154526-990dced4db0d")]]},
 {t:"1 Bedroom - University Area",p:"₦220,000 / year",a:"University Area • Trek to School",type:"1 Bedroom",f:["Water","Prepaid Meter"],ext:U("photo-1570129477492-45c003edd2be"),int:U("photo-1493809842364-78817add7ffb"),d:[["BEDROOM",U("photo-1617325247661-675ab4b64ae2")],["KITCHEN",U("photo-1556911220-e15b29be8c8f")],["BATHROOM",U("photo-1584622650111-993a426fbf0a")],["SITTING ROOM",U("photo-1586023492125-27b2c045efd7")]]},
-  {t:"2 Bedroom - Suburbs",p:"₦420,000 / year",a:"Suburbs • Family Area",type:"2 Bedroom",f:["Water","Light","Security","Parking"],ext:U("photo-1564013799919-ab600027ffc6"),int:U("photo-1616486338812-3dadae4b4ace"),d:[["BEDROOM",U("photo-1616594039964-ae9021a400a0")],["KITCHEN",U("photo-1484154218962-a197022b5858")],["BATHROOM",U("photo-1620626011761-996317b8d101")],["GARDEN",U("photo-1605146769289-440113cc3d00")]]},
+    {t:"2 Bedroom - Suburbs",p:"₦420,000 / year",a:"Suburbs • Family Area",type:"2 Bedroom",f:["Water","Light","Security","Parking"],ext:U("photo-1564013799919-ab600027ffc6"),int:U("photo-1616486338812-3dadae4b4ace"),d:[["BEDROOM",U("photo-1616594039964-ae9021a400a0")],["KITCHEN",U("photo-1484154218962-a197022b5858")],["BATHROOM",U("photo-1620626011761-996317b8d101")],["GARDEN",U("photo-1605146769289-440113cc3d00")]]},
 {t:"Single Room - Downtown",p:"₦150,000 / year",a:"Downtown • Market Close",type:"Single Room",f:["Water"],ext:U("photo-1592595896551-12b371d546d5"),int:U("photo-1595526114035-0d45ed16cfbf"),d:[["BEDROOM",U("photo-1505693416388-ac5ce068fe85")],["KITCHEN",U("photo-1556911220-bff31c812dba")],["BATHROOM",U("photo-1552321554-5fefe8c9ef14")],["COMPOUND",U("photo-1449844908441-8829872d2607")]]},
 {t:"Studio - City Center",p:"₦320,000 / year",a:"City Center • Modern Building",type:"Studio",f:["Water","Light","WiFi","Lift"],ext:U("photo-1512917774080-9991f1c4c750"),int:U("photo-1536376072261-38c75010e6c9"),d:[["BEDROOM",U("photo-1512918728675-ed5a9ecdebfd")],["KITCHEN",U("photo-1565538810643-b5bdb714032a")],["BATHROOM",U("photo-1507652313519-d4e9174996dd")],["POOL VIEW",U("photo-1600596542815-ffad4c1539a9")]]},
 {t:"Self-Contain - Quiet Residential",p:"₦270,000 / year",a:"Quiet Residential • Very Quiet",type:"Self-Contain",f:["Water","Light","Tiled"],ext:U("photo-1600585154340-be6161a56a0c"),int:U("photo-1586023492125-27b2c045efd7"),d:[["BEDROOM",U("photo-1591088398332-8a7791972843")],["KITCHEN",U("photo-1600566753086-00f18fb6b3ea")],["BATHROOM",U("photo-1600566752355-35792bedcfea")],["BACKYARD",U("photo-1500382017468-9049fed747ef")]]},
@@ -278,10 +278,10 @@ const lodges = [
 {t:"Single Room - Suburbs",p:"₦140,000 / year",a:"Suburbs • Cheap & Good",type:"Single Room",f:["Water"],ext:U("photo-1592595896551-12b371d546d5"),int:U("photo-1493809842364-78817add7ffb"),d:[["BEDROOM",U("photo-1505693416388-ac5ce068fe85")],["KITCHEN",U("photo-1556911220-bff31c812dba")],["BATHROOM",U("photo-1552321554-5fefe8c9ef14")],["YARD",U("photo-1449844908441-8829872d2607")]]},
 {t:"Studio - Quiet Residential",p:"₦290,000 / year",a:"Quiet Residential • Peaceful",type:"Studio",f:["Water","Light","WiFi"],ext:U("photo-1512917774080-9991f1c4c750"),int:U("photo-1536376072261-38c75010e6c9"),d:[["BEDROOM",U("photo-1591088398332-8a7791972843")],["KITCHEN",U("photo-1600566753086-00f18fb6b3ea")],["BATHROOM",U("photo-1600566752355-35792bedcfea")],["VIEW",U("photo-1600585154526-990dced4db0d")]]},
 {t:"Self-Contain - Downtown Deluxe",p:"₦330,000 / year",a:"Downtown • New Building",type:"Self-Contain",f:["Water","Light","Tiled","WiFi"],ext:U("photo-1600585154340-be6161a56a0c"),int:U("photo-1586023492125-27b2c045efd7"),d:[["BEDROOM",U("photo-1617325247661-675ab4b64ae2")],["KITCHEN",U("photo-1556911220-e15b29be8c8f")],["BATHROOM",U("photo-1584622650111-993a426fbf0a")],["LOBBY",U("photo-1600607687939-ce8a6c25118c")]]},
-{t:"1 Bedroom - Downtown",p:"₦360,000 / year",a:"Downtown • Near Office",type:"1 Bedroom",f:["Water","Kitchen","Lift"],ext:U("photo-1545324418-cc1a3fa10c00"),int:U("photo-1522708323590-d24dbb6b0267"),d:[["BEDROOM",U("photo-1616594039964-ae9021a400a0")],["KITCHEN",U("photo-1484154218962-a197022b5858")],["BATHROOM",U("photo-1507652313519-d4e9174996dd")],["PARKING",U("photo-1500382017468-9049fed747ef")]]},
+    {t:"1 Bedroom - Downtown",p:"₦360,000 / year",a:"Downtown • Near Office",type:"1 Bedroom",f:["Water","Kitchen","Lift"],ext:U("photo-1545324418-cc1a3fa10c00"),int:U("photo-1522708323590-d24dbb6b0267"),d:[["BEDROOM",U("photo-1616594039964-ae9021a400a0")],["KITCHEN",U("photo-1484154218962-a197022b5858")],["BATHROOM",U("photo-1507652313519-d4e9174996dd")],["PARKING",U("photo-1500382017468-9049fed747ef")]]},
 {t:"2 Bedroom - City Center Deluxe",p:"₦580,000 / year",a:"City Center • Luxury Estate",type:"2 Bedroom",f:["Water","Light","POP","WiFi","Security","Lift"],ext:U("photo-1600596542815-ffad4c1539a9"),int:U("photo-1600210492486-724fe5c67fb0"),d:[["BEDROOM",U("photo-1512918728675-ed5a9ecdebfd")],["KITCHEN",U("photo-1556912167-f556f1f39fdf")],["BATHROOM",U("photo-1620626011761-996317b8d101")],["POOL",U("photo-1600585154526-990dced4db0d")]]},
 {t:"Single Room - Quiet Residential",p:"₦160,000 / year",a:"Quiet Residential • Safe",type:"Single Room",f:["Water","Prepaid Meter"],ext:U("photo-1570129477492-45c003edd2be"),int:U("photo-1595526114035-0d45ed16cfbf"),d:[["BEDROOM",U("photo-1505693416388-ac5ce068fe85")],["STUDY",U("photo-1524758631624-e2822e304c36")],["BATHROOM",U("photo-1552321554-5fefe8c9ef14")],["GATE",U("photo-1449844908441-8829872d2607")]]},
-  {t:"Studio - Suburbs",p:"₦230,000 / year",a:"Suburbs • New House",type:"Studio",f:["Water","WiFi"],ext:U("photo-1600047509358-9dc75507daeb"),int:U("photo-1560185007-cde436f6a4d0"),d:[["BEDROOM",U("photo-1591088398332-8a7791972843")],["KITCHEN",U("photo-1600566753086-00f18fb6b3ea")],["BATHROOM",U("photo-1600566752355-35792bedcfea")],["FRONT VIEW",U("photo-1600585154526-990dced4db0d")]]},
+{t:"Studio - Suburbs",p:"₦230,000 / year",a:"Suburbs • New House",type:"Studio",f:["Water","WiFi"],ext:U("photo-1600047509358-9dc75507daeb"),int:U("photo-1560185007-cde436f6a4d0"),d:[["BEDROOM",U("photo-1591088398332-8a7791972843")],["KITCHEN",U("photo-1600566753086-00f18fb6b3ea")],["BATHROOM",U("photo-1600566752355-35792bedcfea")],["FRONT VIEW",U("photo-1600585154526-990dced4db0d")]]},
 {t:"Self-Contain - City Center Luxury",p:"₦340,000 / year",a:"City Center • Modern",type:"Self-Contain",f:["Water","Light","Tiled","Security"],ext:U("photo-1580587771525-78b9dba3b914"),int:U("photo-1560448204-e02f11c3d0e2"),d:[["BEDROOM",U("photo-1617325247661-675ab4b64ae2")],["KITCHEN",U("photo-1556911220-e15b29be8c8f")],["BATHROOM",U("photo-1584622650111-993a426fbf0a")],["HALL",U("photo-1600607687939-ce8a6c25118c")]]},
 {t:"1 Bedroom - Suburbs Family",p:"₦320,000 / year",a:"Suburbs • Good for Family",type:"1 Bedroom",f:["Water","Kitchen","Parking"],ext:U("photo-1564013799919-ab600027ffc6"),int:U("photo-1616486338812-3dadae4b4ace"),d:[["BEDROOM",U("photo-1616594039964-ae9021a400a0")],["KITCHEN",U("photo-1484154218962-a197022b5858")],["BATHROOM",U("photo-1507652313519-d4e9174996dd")],["GARDEN",U("photo-1500382017468-9049fed747ef")]]},
 {t:"2 Bedroom - Suburbs Deluxe",p:"₦460,000 / year",a:"Suburbs • Spacious",type:"2 Bedroom",f:["Water","Light","POP","Security"],ext:U("photo-1600047509807-ba8f99d2cdde"),int:U("photo-1502672260266-1c1ef2d93688"),d:[["BEDROOM",U("photo-1512918728675-ed5a9ecdebfd")],["KITCHEN",U("photo-1565538810643-b5bdb714032a")],["BATHROOM",U("photo-1620626011761-996317b8d101")],["BALCONY",U("photo-1600607687920-4e2a09cf159d")]]},
@@ -299,8 +299,8 @@ function renderHome(){ document.getElementById('list').innerHTML = lodges.map((L
 function renderSaved(){
   if(saved.length===0){ document.getElementById('savedList').innerHTML = '<div class="card"><div class="body"><h3>You have not save any lodge yet</h3><p></p></div></div>'; return; }
   document.getElementById('savedList').innerHTML = saved.map(i=>cardHTML(lodges[i],i)).join("");
-}
-function toggleSave(i,btn){
+    }
+    function toggleSave(i,btn){
   if(saved.includes(i)){ saved = saved.filter(x=>x!==i); } else { saved.push(i); }
   localStorage.setItem('lodgelink_saved', JSON.stringify(saved));
   renderHome(); renderSaved();
@@ -360,12 +360,12 @@ function openSheet(id){
     let u=JSON.parse(localStorage.getItem('lodgeLinkUser')||'{}');
     document.getElementById('personalDetailsContent').innerHTML='<b>Name:</b> '+(u.name||'Guest User')+'<br><b>Email:</b> '+(u.email||'Not provided')+'<br><b>Phone:</b> '+(u.phone||'Not provided')+'<br><b>School:</b> University of Port Harcourt';
   }
-  }
-  function closeSheet(){
+}
+function closeSheet(){
   document.querySelectorAll('.sheet').forEach(s=>s.style.display='none');
   document.getElementById('sheetOverlay').style.display='none';
-}
-function saveProfile(){
+    }
+    function saveProfile(){
   let name=document.getElementById('editName').value.trim();
   let phone=document.getElementById('editPhone').value.trim();
   if(!name){showToast('Please enter your full name');return;}
@@ -445,7 +445,7 @@ renderHome(); renderSaved();
         <input id="authSurname" type="text" placeholder="Enter your surname" style="width:100%; padding:14px 16px; margin-top:8px; background:#1a1a1a; border:1px solid #333; border-radius:12px; color:#fff; font-size:15px; outline:none; box-sizing:border-box;">
       </div>
     </div>
-    
+
     <!-- PHONE -->
     <div style="margin-bottom:16px;">
       <label style="font-size:13px; color:#ccc;">Phone Number</label>
@@ -463,7 +463,7 @@ renderHome(); renderSaved();
         <span onclick="toggleAuthPass()" style="position:absolute; right:16px; top:14px; color:#999; cursor:pointer;">👁️</span>
       </div>
     </div>
-
+    
     <!-- FORGOT - ONLY FOR LOGIN -->
     <div id="forgotRow" style="text-align:right; margin-bottom:20px;">
       <span onclick="alert('Password reset coming soon')" style="color:#E8B84B; font-size:13px; cursor:pointer;">Forgot Password?</span>
@@ -552,7 +552,7 @@ function handleAuth(){
     alert('Please enter your First Name and Surname');
     return;
   }
-  
+
   // For login, use saved name if exists, else use phone
   let saved = null;
   try{ saved = JSON.parse(localStorage.getItem('lodgelink_user') || 'null'); }catch(e){}
@@ -567,7 +567,7 @@ function handleAuth(){
 
   localStorage.setItem('lodgelink_user', JSON.stringify(user));
   localStorage.setItem('lodgelink_user_name', user.name);
-
+    
   showToast(authMode === 'signup' ? 'Account created! Welcome ' + firstName : 'Welcome back!');
   if(typeof showPage === 'function') showPage('home');
   if(typeof renderProfile === 'function') renderProfile();
@@ -649,504 +649,18 @@ if(auth){
 }
 </script>
 <script>
-    
+    localStorage.removeItem('lodgelink_user');
 // Show Login first if user has not logged in yet
-
-  
-
+window.addEventListener('load', function(){
+  const savedUser = localStorage.getItem('lodgelink_user');
+  if(!savedUser){
+    showPage('auth');
+  } else {
+    showPage('home');
+  }
+});
 </script>
 <div id="toast" style="display:none; position:fixed; bottom:90px; left:50%; transform:translateX(-50%); background:#E8B84B; color:#000; padding:12px 20px; border-radius:25px; font-size:14px; font-weight:600; z-index:9999; box-shadow:0 4px 20px rgba(0,0,0,0.4); white-space:nowrap;"></div>
-<!-- GOOGLE -->
-<script src="https://accounts.google.com/gsi/client" async defer></script>
-<div id="g_id_onload" data-client_id="757248347833-a4i5k3rf92pbics7s1o8jdnmlsb2tcs1.apps.googleusercontent.com" data-callback="handleGoogleLogin" data-auto_prompt="false"></div>
 
-<!-- SMALL POPUP -->
-<div id="small-popup" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:9999; align-items:center; justify-content:center; padding:20px;">
-  <div style="background:#1a1a1a; width:100%; max-width:340px; border-radius:20px; padding:24px; text-align:center; border:1px solid #c9a86a;">
-    <div style="text-align:right;"><span onclick="closePopup()" style="color:#aaa; font-size:20px; cursor:pointer;">✕</span></div>
-    <div id="popup-icon" style="font-size:40px;">🎉</div>
-    <h3 id="popup-title" style="color:#fff; margin:12px 0 8px;">Welcome!</h3>
-    <p id="popup-text" style="color:#ccc; font-size:14px; line-height:1.5;">Account created</p>
-    <button onclick="closePopup()" style="width:100%; padding:13px; margin-top:16px; border:none; border-radius:12px; background:#c9a86a; color:#000; font-weight:bold;">Continue →</button>
-  </div>
-</div>
-
-<!-- SIGN UP -->
-<div id="page-signup" class="page">
-  <div style="max-width:420px; margin:0 auto; background:#000;">
-    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80" style="width:100%; height:230px; object-fit:cover; display:block;">
-    <div style="padding:24px; background:#000;">
-      <p style="color:#c9a86a; letter-spacing:3px; font-size:11px; text-align:center;">━ LODGELINK ━</p>
-      <h2 style="color:#fff; text-align:center; margin:10px 0 4px;">Create Account</h2>
-      <p style="color:#aaa; text-align:center; font-size:14px; margin-bottom:20px;">Sign up to find your perfect lodge.</p>
-      <p style="color:#d8b98a; margin:0 0 6px 4px;">First Name</p>
-      <input id="su-first" placeholder="Enter your first name" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:14px; box-sizing:border-box;">
-      <p style="color:#d8b98a; margin:0 0 6px 4px;">Second Name</p>
-      <input id="su-second" placeholder="Enter your second name" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:14px; box-sizing:border-box;">
-      <p style="color:#d8b98a; margin:0 0 6px 4px;">Surname</p>
-      <input id="su-surname" placeholder="Enter your surname" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:14px; box-sizing:border-box;">
-      <p style="color:#d8b98a; margin:0 0 6px 4px;">Phone Number</p>
-      <input id="su-phone" placeholder="+1 (555) 000-0000" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:14px; box-sizing:border-box;">
-      <p style="color:#d8b98a; margin:0 0 6px 4px;">Password</p>
-      <input id="su-pass" type="password" placeholder="Enter your password  👁" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:16px; box-sizing:border-box;">
-      <button onclick="signupUser()" style="width:100%; padding:15px; border:none; border-radius:12px; background:#c9a86a; color:#000; font-weight:bold; font-size:16px;">Create Account</button>
-      <p style="color:#aaa; text-align:center; margin:16px 0 10px;">OR</p>
-      <div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="filled_white" data-text="continue_with" data-size="large" data-logo_alignment="left"></div>
-      <p style="color:#aaa; text-align:center; margin-top:16px;">Already have an account? <span onclick="showPage('login')" style="color:#c9a86a; font-weight:bold;">Login</span></p>
-      <p onclick="showPage('home')" style="color:#888; text-align:center; margin-top:10px; font-size:13px;">Continue as Guest →</p>
-    </div>
-  </div>
-</div>
-
-<!-- LOGIN -->
-<div id="page-login" class="page">
-  <div style="max-width:420px; margin:0 auto; background:#000;">
-    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80" style="width:100%; height:230px; object-fit:cover; display:block;">
-    <div style="padding:24px; background:#000;">
-      <p style="color:#c9a86a; letter-spacing:3px; font-size:11px; text-align:center;">━ LODGELINK ━</p>
-      <h2 style="color:#fff; text-align:center; margin:10px 0 4px;">Welcome Back</h2>
-      <p style="color:#aaa; text-align:center; font-size:14px; margin-bottom:20px;">Login</p>
-      <p style="color:#d8b98a; margin:0 0 6px 4px;">Phone Number</p>
-      <input id="si-phone" placeholder="+1 (555) 000-0000" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:14px; box-sizing:border-box;">
-      <p style="color:#d8b98a; margin:0 0 6px 4px;">Password</p>
-      <input id="si-pass" type="password" placeholder="Enter your password  👁" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:8px; box-sizing:border-box;">
-      <p onclick="showPopup('Forgot Password','Use Sign Up to create a new account with your phone, or try your old password again.','🔑')" style="color:#c9a86a; text-align:right; font-size:13px; margin-bottom:16px;">Forgot Password?</p>
-      <button onclick="loginUser()" style="width:100%; padding:15px; border:none; border-radius:12px; background:#c9a86a; color:#000; font-weight:bold; font-size:16px;">Login</button>
-      <p style="color:#aaa; text-align:center; margin:16px 0 10px;">OR</p>
-      <div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="filled_white" data-text="continue_with" data-size="large" data-logo_alignment="left"></div>
-      <p style="color:#aaa; text-align:center; margin-top:16px;">Don't have an account? <span onclick="showPage('signup')" style="color:#c9a86a; font-weight:bold;">Sign Up</span></p>
-      <p onclick="showPage('home')" style="color:#888; text-align:center; margin-top:10px; font-size:13px;">Continue as Guest →</p>
-    </div>
-  </div>
-</div>
-    <script>
-// --- SMALL POPUP ---
-function showPopup(title, text, icon){
-  document.getElementById('popup-title').innerText = title || 'Done';
-  document.getElementById('popup-text').innerText = text || '';
-  document.getElementById('popup-icon').innerText = icon || '🎉';
-  var p = document.getElementById('small-popup');
-  p.style.display = 'flex';
-}
-function closePopup(){
-  document.getElementById('small-popup').style.display = 'none';
-}
-
-// --- SAVE / GET USERS ---
-function getUsers(){
-  try{ return JSON.parse(localStorage.getItem('lodgelink_users') || '[]'); }catch(e){ return []; }
-}
-function saveUsers(u){ localStorage.setItem('lodgelink_users', JSON.stringify(u)); }
-
-// --- SIGN UP ---
-function signupUser(){
-  var first = document.getElementById('su-first').value.trim();
-  var second = document.getElementById('su-second').value.trim();
-  var surname = document.getElementById('su-surname').value.trim();
-  var phone = document.getElementById('su-phone').value.trim();
-  var pass = document.getElementById('su-pass').value.trim();
-  if(!first || !surname || !phone || !pass){
-    showPopup('Missing Info','Please fill First Name, Surname, Phone and Password.','⚠️');
-    return;
-  }
-  var users = getUsers();
-  var exists = users.find(function(u){ return u.phone === phone; });
-  if(exists){
-    showPopup('Already Have Account','This phone already has an account. Please Login instead.','ℹ️');
-    showPage('login');
-    return;
-  }
-  var name = first + ' ' + (second ? second + ' ' : '') + surname;
-  var user = {name:name, first:first, phone:phone, pass:pass, method:'signup'};
-  users.push(user); saveUsers(users);
-  localStorage.setItem('lodgelink_current', JSON.stringify(user));
-  showPopup('Welcome ' + first + '!','Your account has been created.','🎉');
-  setTimeout(function(){ closePopup(); showPage('home'); updateProfileName(); }, 1200);
-}
-
-// --- LOGIN ---
-function loginUser(){
-  var phone = document.getElementById('si-phone').value.trim();
-  var pass = document.getElementById('si-pass').value.trim();
-  if(!phone || !pass){
-    showPopup('Missing Info','Please enter Phone and Password.','⚠️');
-    return;
-  }
-  var users = getUsers();
-  var found = users.find(function(u){ return u.phone === phone && u.pass === pass; });
-  if(!found){
-    showPopup('Wrong Details','Phone or Password no match. Try again or Sign Up.','❌');
-    return;
-  }
-  localStorage.setItem('lodgelink_current', JSON.stringify(found));
-  showPopup('Welcome Back ' + found.first + '!','You have logged in.','👋');
-  setTimeout(function(){ closePopup(); showPage('home'); updateProfileName(); }, 1200);
-}
-
-// --- GOOGLE LOGIN ---
-function handleGoogleLogin(response){
-  try{
-    var payload = JSON.parse(atob(response.credential.split('.')[1]));
-    var user = {name: payload.name || 'Google User', first: (payload.given_name || payload.name || 'User'), phone: payload.email || '', pass:'google', method:'google', email: payload.email, picture: payload.picture};
-    var users = getUsers();
-    var exists = users.find(function(u){ return u.phone === user.phone; });
-    if(!exists){ users.push(user); saveUsers(users); }
-    localStorage.setItem('lodgelink_current', JSON.stringify(user));
-    showPopup('Welcome ' + user.first + '!','You signed in with Google.','🎉');
-    setTimeout(function(){ closePopup(); showPage('home'); updateProfileName(); }, 1200);
-  }catch(e){
-    showPopup('Google Login','Google login failed, please try again.','❌');
-  }
-}
-
-// --- SHOW NAME FOR PROFILE ---
-function updateProfileName(){
-  try{
-    var cur = JSON.parse(localStorage.getItem('lodgelink_current') || 'null');
-    if(!cur) return;
-    var els = document.querySelectorAll('*');
-    for(var i=0;i<els.length;i++){
-      if(els[i].childNodes.length===1 && els[i].innerText==='Guest User'){
-        els[i].innerText = cur.name;
-      }
-    }
-  }catch(e){}
-}
-document.addEventListener('DOMContentLoaded', function(){ updateProfileName(); });
-setTimeout(updateProfileName, 1500);
-    </script>
-    <script>
-// --- STEP 3: PROFILE LOGIN / LOGOUT ---
-var _oldShowPage = window.showPage;
-window.showPage = function(name){
-  // Call your old showPage first
-  if(_oldShowPage){
-    try{ _oldShowPage(name); }catch(e){}
-  } else {
-    document.querySelectorAll('.page').forEach(function(p){ p.style.display='none'; });
-    var el = document.getElementById('page-'+name);
-    if(el) el.style.display='block';
-    window.scrollTo(0,0);
-  }
-  if(name === 'profile'){ renderProfileAuth(); }
-  if(name === 'home' || name === 'profile'){ updateProfileName(); }
-};
-
-function renderProfileAuth(){
-  var profilePage = document.getElementById('page-profile');
-  if(!profilePage) return;
-  var old = document.getElementById('profile-auth-box');
-  if(old) old.remove();
-
-  var cur = null;
-  try{ cur = JSON.parse(localStorage.getItem('lodgelink_current') || 'null'); }catch(e){}
-
-  var box = document.createElement('div');
-  box.id = 'profile-auth-box';
-  box.style.cssText = 'max-width:420px; margin:16px auto; padding:20px; background:#1a1a1a; border:1px solid #c9a86a; border-radius:16px; text-align:center;';
-
-  if(cur){
-    box.innerHTML = '<div style="font-size:36px;">👤</div>' +
-      '<h3 style="color:#fff; margin:8px 0 4px;">' + cur.name + '</h3>' +
-      '<p style="color:#aaa; font-size:13px; margin:0 0 16px;">' + (cur.phone || cur.email || '') + ' • Logged in via ' + (cur.method === 'google' ? 'Google' : 'Phone') + '</p>' +
-      '<button onclick="logoutUser()" style="width:100%; padding:13px; border:none; border-radius:12px; background:#ff4444; color:#fff; font-weight:bold;">Log Out</button>';
-  } else {
-    box.innerHTML = '<div style="font-size:36px;">👤</div>' +
-      '<h3 style="color:#fff; margin:8px 0 4px;">Guest User</h3>' +
-      '<p style="color:#aaa; font-size:13px; margin:0 0 16px;">Login to save your lodges and bookings</p>' +
-      '<button onclick="showPage(\'login\')" style="width:100%; padding:13px; border:none; border-radius:12px; background:#c9a86a; color:#000; font-weight:bold; margin-bottom:10px;">Login</button>' +
-      '<button onclick="showPage(\'signup\')" style="width:100%; padding:13px; border:1px solid #c9a86a; border-radius:12px; background:transparent; color:#c9a86a; font-weight:bold;">Create Account</button>';
-  }
-  // Put am for top of Profile page
-  profilePage.prepend(box);
-}
-
-function logoutUser(){
-  localStorage.removeItem('lodgelink_current');
-  showPopup('Logged Out','You have logged out. See you soon!','👋');
-  setTimeout(function(){ closePopup(); showPage('home'); }, 1000);
-}
-
-// Auto show profile box if user don land for profile page
-setTimeout(function(){ 
-  var pp = document.getElementById('page-profile');
-  if(pp && pp.style.display !== 'none' && pp.offsetParent !== null){ renderProfileAuth(); }
-}, 2000);
-    </script>
-    <!-- GOOGLE -->
-<script src="https://accounts.google.com/gsi/client" async defer></script>
-<div id="g_id_onload" data-client_id="757248347833-a4i5k3rf92pbics7s1o8jdnmlsb2tcs1.apps.googleusercontent.com" data-callback="handleGoogleLogin" data-auto_prompt="false"></div>
-
-<!-- SMALL POPUP -->
-<div id="small-popup" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:9999; align-items:center; justify-content:center; padding:20px;">
-  <div style="background:#1a1a1a; width:100%; max-width:340px; border-radius:20px; padding:24px; text-align:center; border:1px solid #c9a86a;">
-    <div style="text-align:right;"><span onclick="closePopup()" style="color:#aaa; font-size:20px; cursor:pointer;">✕</span></div>
-    <div id="popup-icon" style="font-size:40px;">🎉</div>
-    <h3 id="popup-title" style="color:#fff; margin:12px 0 8px;">Welcome!</h3>
-    <p id="popup-text" style="color:#ccc; font-size:14px; line-height:1.5;">Account created</p>
-    <button onclick="closePopup()" style="width:100%; padding:13px; margin-top:16px; border:none; border-radius:12px; background:#c9a86a; color:#000; font-weight:bold;">Continue →</button>
-  </div>
-</div>
-
-<!-- SIGN UP -->
-<div id="page-signup" class="page">
-  <div style="max-width:420px; margin:0 auto; background:#000;">
-    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80" style="width:100%; height:230px; object-fit:cover; display:block;">
-    <div style="padding:24px; background:#000;">
-      <p style="color:#c9a86a; letter-spacing:3px; font-size:11px; text-align:center;">━ LODGELINK ━</p>
-      <h2 style="color:#fff; text-align:center; margin:10px 0 4px;">Create Account</h2>
-      <p style="color:#aaa; text-align:center; font-size:14px; margin-bottom:20px;">Sign up to find your perfect lodge.</p>
-      <p style="color:#d8b98a; margin:0 0 6px 4px;">First Name</p>
-      <input id="su-first" placeholder="Enter your first name" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:14px; box-sizing:border-box;">
-      <p style="color:#d8b98a; margin:0 0 6px 4px;">Second Name</p>
-      <input id="su-second" placeholder="Enter your second name" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:14px; box-sizing:border-box;">
-      <p style="color:#d8b98a; margin:0 0 6px 4px;">Surname</p>
-      <input id="su-surname" placeholder="Enter your surname" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:14px; box-sizing:border-box;">
-      <p style="color:#d8b98a; margin:0 0 6px 4px;">Phone Number</p>
-      <input id="su-phone" placeholder="+1 (555) 000-0000" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:14px; box-sizing:border-box;">
-      <p style="color:#d8b98a; margin:0 0 6px 4px;">Password</p>
-      <input id="su-pass" type="password" placeholder="Enter your password  👁" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:16px; box-sizing:border-box;">
-      <button onclick="signupUser()" style="width:100%; padding:15px; border:none; border-radius:12px; background:#c9a86a; color:#000; font-weight:bold; font-size:16px;">Create Account</button>
-      <p style="color:#aaa; text-align:center; margin:16px 0 10px;">OR</p>
-      <div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="filled_white" data-text="continue_with" data-size="large" data-logo_alignment="left"></div>
-      <p style="color:#aaa; text-align:center; margin-top:16px;">Already have an account? <span onclick="showPage('login')" style="color:#c9a86a; font-weight:bold;">Login</span></p>
-      <p onclick="showPage('home')" style="color:#888; text-align:center; margin-top:10px; font-size:13px;">Continue as Guest →</p>
-    </div>
-  </div>
-</div>
-
-<!-- LOGIN -->
-<div id="page-login" class="page">
-  <div style="max-width:420px; margin:0 auto; background:#000;">
-    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80" style="width:100%; height:230px; object-fit:cover; display:block;">
-    <div style="padding:24px; background:#000;">
-      <p style="color:#c9a86a; letter-spacing:3px; font-size:11px; text-align:center;">━ LODGELINK ━</p>
-      <h2 style="color:#fff; text-align:center; margin:10px 0 4px;">Welcome Back</h2>
-      <p style="color:#aaa; text-align:center; font-size:14px; margin-bottom:20px;">Login</p>
-      <p style="color:#d8b98a; margin:0 0 6px 4px;">Phone Number</p>
-      <input id="si-phone" placeholder="+1 (555) 000-0000" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:14px; box-sizing:border-box;">
-      <p style="color:#d8b98a; margin:0 0 6px 4px;">Password</p>
-      <input id="si-pass" type="password" placeholder="Enter your password  👁" style="width:100%; padding:14px; border-radius:12px; border:1px solid #5a4632; background:#4a3728; color:#fff; margin-bottom:8px; box-sizing:border-box;">
-      <p onclick="showPopup('Forgot Password','Use Sign Up to create a new account with your phone, or try your old password again.','🔑')" style="color:#c9a86a; text-align:right; font-size:13px; margin-bottom:16px;">Forgot Password?</p>
-      <button onclick="loginUser()" style="width:100%; padding:15px; border:none; border-radius:12px; background:#c9a86a; color:#000; font-weight:bold; font-size:16px;">Login</button>
-      <p style="color:#aaa; text-align:center; margin:16px 0 10px;">OR</p>
-      <div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="filled_white" data-text="continue_with" data-size="large" data-logo_alignment="left"></div>
-      <p style="color:#aaa; text-align:center; margin-top:16px;">Don't have an account? <span onclick="showPage('signup')" style="color:#c9a86a; font-weight:bold;">Sign Up</span></p>
-      <p onclick="showPage('home')" style="color:#888; text-align:center; margin-top:10px; font-size:13px;">Continue as Guest →</p>
-    </div>
-  </div>
-</div>
-    <script>
-// --- STEP 4: LOGIN FIRST GATE ---
-function applyLoginGate(){
-  var cur = null;
-  try{ cur = JSON.parse(localStorage.getItem('lodgelink_current') || 'null'); }catch(e){}
-  var nav = document.querySelector('nav') || document.querySelector('.bottom-nav') || document.querySelector('[class*="bottom"]');
-  // Find bottom nav - the one with Home / Explore / Saved / Trips / Profile
-  var all = document.querySelectorAll('*');
-  for(var i=0;i<all.length;i++){
-    if(all[i].innerText && all[i].innerText.includes('Explore') && all[i].innerText.includes('Profile') && all[i].children.length < 10){
-      nav = all[i];
-    }
-  }
-  if(!cur){
-    // NO LOGIN - SHOW LOGIN ONLY, HIDE EVERYTHING ELSE
-    document.querySelectorAll('.page').forEach(function(p){ p.style.display='none'; });
-    var loginPage = document.getElementById('page-login');
-    if(loginPage){ loginPage.style.display='block'; window.scrollTo(0,0); }
-    if(nav) nav.style.display='none';
-    // Hide the Profile auth box for now - no need again
-    var pb = document.getElementById('profile-auth-box');
-    if(pb) pb.style.display='none';
-  } else {
-    // LOGGED IN - SHOW MAIN WEBSITE
-    if(nav) nav.style.display='';
-    document.querySelectorAll('.page').forEach(function(p){ p.style.display='none'; });
-    var home = document.getElementById('page-home');
-    if(home){ home.style.display='block'; }
-  }
-}
-
-// Run gate when page load
-document.addEventListener('DOMContentLoaded', function(){ setTimeout(applyLoginGate, 800); });
-setTimeout(applyLoginGate, 1500);
-
-// After login / signup / google, go to Home and show nav
-var _oldSignup = window.signupUser;
-var _oldLogin = window.loginUser;
-var _oldGoogle = window.handleGoogleLogin;
-
-// Make sure after login we open Home, not Profile
-function goHomeAfterLogin(){
-  setTimeout(function(){
-    var nav = document.querySelector('nav');
-    if(nav) nav.style.display='';
-    document.querySelectorAll('.page').forEach(function(p){ p.style.display='none'; });
-    var home = document.getElementById('page-home');
-    if(home) home.style.display='block';
-    window.scrollTo(0,0);
-  }, 1300);
-}
-
-// Patch logout to go back to Login gate
-var _oldLogout = window.logoutUser;
-window.logoutUser = function(){
-  localStorage.removeItem('lodgelink_current');
-  showPopup('Logged Out','You have logged out.','👋');
-  setTimeout(function(){ closePopup(); applyLoginGate(); }, 1000);
-};
-
-// Remove "Continue as Guest" - we no want am again
-setTimeout(function(){
-  document.querySelectorAll('*').forEach(function(el){
-    if(el.childNodes.length===1 && el.innerText && el.innerText.trim()==='Continue as Guest →'){
-      el.style.display='none';
-    }
-  });
-}, 1500);
-    </script>
-    <style>
-/* GOOGLE - NORMAL SIZE, JUST FOR MIDDLE */
-.g_id_signin{
-  width:auto !important;
-  max-width:320px !important;
-  display:flex !important;
-  justify-content:center !important;
-  margin:0 auto !important;
-}
-.g_id_signin iframe{
-  transform:none !important;
-  width:auto !important;
-}
-/* EYE - NORMAL SMALL, RIGHT SIDE */
-.pass-wrap{ position:relative; width:100%; }
-.pass-wrap input{ padding-right:42px !important; box-sizing:border-box; }
-.eye-btn{
-  position:absolute; right:12px; top:50%; transform:translateY(-50%);
-  background:none; border:none; cursor:pointer; padding:4px;
-  display:flex; align-items:center; justify-content:center;
-  width:24px; height:24px;
-}
-.eye-btn svg{ width:20px; height:20px; }
-</style>
-
-<script>
-// --- REMOVE OLD BIG EYE ---
-document.querySelectorAll('.eye-btn').forEach(function(b){ b.remove(); });
-document.querySelectorAll('.pass-wrap').forEach(function(w){
-  var inp = w.querySelector('input');
-  if(inp) w.parentNode.insertBefore(inp, w);
-  w.remove();
-});
-
-function makeNormalEye(inputId){
-  var input = document.getElementById(inputId);
-  if(!input) return;
-  input.placeholder = input.placeholder.replace('  👁','').replace(' 👁','').replace('👁','').trim();
-  var wrap = document.createElement('div');
-  wrap.className = 'pass-wrap';
-  input.parentNode.insertBefore(wrap, input);
-  wrap.appendChild(input);
-
-  var btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'eye-btn';
-  // Normal eye with small strike when hidden
-  var eyeOff = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg>';
-  var eyeOn = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
-  btn.innerHTML = eyeOff; // start hidden, with strike
-  btn.onclick = function(){
-    if(input.type === 'password'){
-      input.type = 'text';
-      btn.innerHTML = eyeOn; // strike disappear, password visible
-    } else {
-      input.type = 'password';
-      btn.innerHTML = eyeOff; // strike come back, password hide
-    }
-  };
-  wrap.appendChild(btn);
-}
-
-setTimeout(function(){
-  makeNormalEye('si-pass');
-  makeNormalEye('su-pass');
-  // Google - normal, middle
-  document.querySelectorAll('.g_id_signin').forEach(function(el){
-    el.style.margin = '0 auto';
-    el.style.display = 'flex';
-    el.style.justifyContent = 'center';
-  });
-}, 800);
-</script>
-    <style>
-/* FINAL FIX - NO FIGHT AGAIN */
-.g_id_signin, .g_id_signin > div{
-  width:auto !important;
-  max-width:320px !important;
-  margin:0 auto !important;
-  display:flex !important;
-  justify-content:center !important;
-}
-.g_id_signin iframe{
-  transform:none !important;
-  scale:none !important;
-  width:auto !important;
-}
-</style>
-
-<script>
-// FINAL FIX - RUN NOW, NO WAIT
-(function(){
-  // 1. Kill old big eye now
-  function fixEye(id){
-    var input = document.getElementById(id);
-    if(!input) return;
-    // Remove old wrapper / button
-    var oldBtn = input.parentNode.querySelector('.eye-btn');
-    if(oldBtn) oldBtn.remove();
-    if(input.parentNode.classList.contains('pass-wrap')){
-      var p = input.parentNode;
-      p.parentNode.insertBefore(input, p);
-      p.remove();
-    }
-    input.placeholder = 'Enter your password';
-    // Make normal small eye
-    var wrap = document.createElement('div');
-    wrap.className = 'pass-wrap';
-    wrap.style.cssText = 'position:relative; width:100%;';
-    input.parentNode.insertBefore(wrap, input);
-    wrap.appendChild(input);
-    input.style.paddingRight = '42px';
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'eye-btn';
-    btn.style.cssText = 'position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; width:24px; height:24px; display:flex; align-items:center; justify-content:center; padding:0;';
-    var eyeOff = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg>';
-    var eyeOn = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
-    btn.innerHTML = eyeOff;
-    btn.onclick = function(){
-      if(input.type === 'password'){ input.type='text'; btn.innerHTML=eyeOn; }
-      else { input.type='password'; btn.innerHTML=eyeOff; }
-    };
-    wrap.appendChild(btn);
-  }
-  fixEye('si-pass');
-  fixEye('su-pass');
-
-  // 2. Keep Google for middle always - no jump again
-  function centerGoogle(){
-    document.querySelectorAll('.g_id_signin').forEach(function(el){
-      el.style.margin = '0 auto';
-      el.style.display = 'flex';
-      el.style.justifyContent = 'center';
-    });
-    document.querySelectorAll('.g_id_signin iframe').forEach(function(f){
-      f.style.transform = 'none';
-    });
-  }
-  centerGoogle();
-  setInterval(centerGoogle, 500); // check every 0.5s, no fight
-})();
- </script>
 </body>
 </html>
