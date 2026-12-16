@@ -815,5 +815,63 @@ function updateProfileName(){
 document.addEventListener('DOMContentLoaded', function(){ updateProfileName(); });
 setTimeout(updateProfileName, 1500);
     </script>
+    <script>
+// --- STEP 3: PROFILE LOGIN / LOGOUT ---
+var _oldShowPage = window.showPage;
+window.showPage = function(name){
+  // Call your old showPage first
+  if(_oldShowPage){
+    try{ _oldShowPage(name); }catch(e){}
+  } else {
+    document.querySelectorAll('.page').forEach(function(p){ p.style.display='none'; });
+    var el = document.getElementById('page-'+name);
+    if(el) el.style.display='block';
+    window.scrollTo(0,0);
+  }
+  if(name === 'profile'){ renderProfileAuth(); }
+  if(name === 'home' || name === 'profile'){ updateProfileName(); }
+};
+
+function renderProfileAuth(){
+  var profilePage = document.getElementById('page-profile');
+  if(!profilePage) return;
+  var old = document.getElementById('profile-auth-box');
+  if(old) old.remove();
+
+  var cur = null;
+  try{ cur = JSON.parse(localStorage.getItem('lodgelink_current') || 'null'); }catch(e){}
+
+  var box = document.createElement('div');
+  box.id = 'profile-auth-box';
+  box.style.cssText = 'max-width:420px; margin:16px auto; padding:20px; background:#1a1a1a; border:1px solid #c9a86a; border-radius:16px; text-align:center;';
+
+  if(cur){
+    box.innerHTML = '<div style="font-size:36px;">👤</div>' +
+      '<h3 style="color:#fff; margin:8px 0 4px;">' + cur.name + '</h3>' +
+      '<p style="color:#aaa; font-size:13px; margin:0 0 16px;">' + (cur.phone || cur.email || '') + ' • Logged in via ' + (cur.method === 'google' ? 'Google' : 'Phone') + '</p>' +
+      '<button onclick="logoutUser()" style="width:100%; padding:13px; border:none; border-radius:12px; background:#ff4444; color:#fff; font-weight:bold;">Log Out</button>';
+  } else {
+    box.innerHTML = '<div style="font-size:36px;">👤</div>' +
+      '<h3 style="color:#fff; margin:8px 0 4px;">Guest User</h3>' +
+      '<p style="color:#aaa; font-size:13px; margin:0 0 16px;">Login to save your lodges and bookings</p>' +
+      '<button onclick="showPage(\'login\')" style="width:100%; padding:13px; border:none; border-radius:12px; background:#c9a86a; color:#000; font-weight:bold; margin-bottom:10px;">Login</button>' +
+      '<button onclick="showPage(\'signup\')" style="width:100%; padding:13px; border:1px solid #c9a86a; border-radius:12px; background:transparent; color:#c9a86a; font-weight:bold;">Create Account</button>';
+  }
+  // Put am for top of Profile page
+  profilePage.prepend(box);
+}
+
+function logoutUser(){
+  localStorage.removeItem('lodgelink_current');
+  showPopup('Logged Out','You have logged out. See you soon!','👋');
+  setTimeout(function(){ closePopup(); showPage('home'); }, 1000);
+}
+
+// Auto show profile box if user don land for profile page
+setTimeout(function(){ 
+  var pp = document.getElementById('page-profile');
+  if(pp && pp.style.display !== 'none' && pp.offsetParent !== null){ renderProfileAuth(); }
+}, 2000);
+    </script>
 </body>
 </html>
