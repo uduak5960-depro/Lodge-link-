@@ -2,22 +2,49 @@
 <html>
 <head>
     <!-- DE PROGRESS TECH - NO SHAKE FIX FOR ALL WEBSITES -->
+<!-- DE PROGRESS TECH - FIX SHAKE WITHOUT CUTTING SIDE -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 
 <style>
     * { box-sizing: border-box; }
 
-  html, body {
-    width: 100% !important;
-    max-width: 100% !important;
-    overflow-x: hidden !important;
-    overscroll-behavior-x: none;
-    touch-action: pan-y;
-    position: relative;
+  html {
+    overflow-x: clip;
   }
 
-  img, video, iframe, table, section, div {
+  body {
+    margin: 0;
+    width: 100%;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    touch-action: pan-y;
+  }
+
+  /* Make every big section fit screen - no cut */
+  header, main, section, footer, .container, .hero, .search-box, .card, .lodge-card {
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Images and inputs must not push screen wide */
+  img, video, input, select, button {
     max-width: 100%;
+  }
+
+  /* ONLY these rows are allowed to scroll left-right inside - like your filter pills */
+  .filter-row, .pills, .categories, .tabs, .scroll-row {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .filter-row::-webkit-scrollbar, .pills::-webkit-scrollbar { display: none; }
+
+  /* Your LodgeLink filter pills - make them fit */
+  .pill, .filter-btn, .chip {
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 </style>
     <style>
